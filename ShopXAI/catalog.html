@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the ShopXAI demo catalogue across fashion, beauty, electronics, home, sports, and more.">
+  <title>All Categories | ShopXAI</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shopxai-features.css">
+  <link rel="stylesheet" href="shopxai-catalog.css">
+</head>
+<body class="sxcat-body">
+  <header class="sxcat-nav-wrap">
+    <nav class="sxcat-nav" aria-label="Main navigation">
+      <a class="sxcat-logo" href="index.html">Shop<span>XAI</span></a>
+      <div class="sxcat-nav-links">
+        <a href="index.html">Home</a>
+        <a class="active" href="catalog.html">All Categories</a>
+        <a href="shop.html">Original Shop</a>
+        <a href="profile.html">My Profile</a>
+        <a href="support.html">AI Support</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="sxcat-container">
+    <section class="sxcat-hero">
+      <div class="sxcat-hero-copy">
+        <span class="sxcat-eyebrow">✦ ONE STORE, MANY POSSIBILITIES</span>
+        <h1>Explore <span>everything.</span></h1>
+        <p>Browse fashion, beauty, technology, home essentials, sports, and more — all from one place.</p>
+        <div class="sxcat-hero-tags"><span>Text search</span><span>Voice search</span><span>Photo-guided search</span><span>Smart filters</span></div>
+      </div>
+      <div class="sxcat-hero-stat"><strong>1,000</strong><span>demo catalogue entries per subcategory</span><small>Sample listings, not live inventory</small></div>
+    </section>
+
+    <section class="sxcat-notice" role="note">
+      <strong>Prototype catalogue:</strong> the 1,000 listings per subcategory are generated demo records to help you build and test the website. They are not 1,000 real stocked products. Real item photos, exact details, prices, availability, and seller data must be imported from a legitimate catalogue before launch.
+    </section>
+
+    <section class="sxcat-departments-section">
+      <div class="sxcat-section-heading"><div><span class="sxcat-eyebrow">BROWSE BY DEPARTMENT</span><h2>What are you looking for?</h2></div><span id="sxcat-dept-count" class="sxcat-count-pill">27 departments</span></div>
+      <div id="sxcat-department-grid" class="sxcat-department-grid" aria-label="Product departments"></div>
+    </section>
+
+    <section class="sxcat-browser" id="sxcat-browser">
+      <div class="sxcat-section-heading"><div><span class="sxcat-eyebrow">THE CATALOGUE</span><h2 id="sxcat-current-heading">Women's Fashion</h2><p id="sxcat-current-subheading">Choose a subcategory to explore sample listings.</p></div><span class="sxcat-count-pill" id="sxcat-result-count">1,000 sample listings</span></div>
+
+      <form id="sxcat-search-form" class="sxcat-search-bar">
+        <label class="sxcat-search-field"><span aria-hidden="true">⌕</span><input id="sxcat-search" type="search" placeholder="Search products, styles, colors, or categories…" aria-label="Search products"></label>
+        <button class="sxcat-btn sxcat-btn-primary" type="submit">Search</button>
+        <button class="sxcat-btn" id="sxcat-voice" type="button">🎙 Voice</button>
+        <button class="sxcat-btn" id="sxcat-photo-button" type="button">▧ Photo</button>
+        <input id="sxcat-photo" type="file" accept="image/*" hidden>
+      </form>
+      <div id="sxcat-photo-panel" class="sxcat-photo-panel" hidden>
+        <img id="sxcat-photo-preview" alt="Selected photo preview">
+        <div class="sxcat-photo-content"><strong>Photo selected</strong><p>This frontend demo does not identify products from pixels yet. Add a few words to search by your description.</p><div class="sxcat-photo-search-row"><input id="sxcat-photo-description" type="text" placeholder="e.g. black skirt, gold earrings" aria-label="Describe the photo"><button id="sxcat-photo-search" type="button" class="sxcat-btn sxcat-btn-primary">Search description</button><button id="sxcat-photo-remove" type="button" class="sxcat-btn">Remove</button></div></div>
+      </div>
+      <p id="sxcat-status" class="sxcat-status" role="status" aria-live="polite"></p>
+
+      <div class="sxcat-filter-grid">
+        <label>Department<select id="sxcat-department"></select></label>
+        <label>Subcategory<select id="sxcat-subcategory"></select></label>
+        <label>Sort by<select id="sxcat-sort"><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></label>
+        <label>Minimum price (₹)<input id="sxcat-min-price" type="number" min="0" step="50" placeholder="No minimum"></label>
+        <label>Maximum price (₹)<input id="sxcat-max-price" type="number" min="0" step="50" placeholder="No maximum"></label>
+        <button id="sxcat-clear-filters" type="button" class="sxcat-btn sxcat-filter-clear">Clear filters</button>
+      </div>
+
+      <div class="sxcat-listing-meta"><p id="sxcat-listing-summary">Showing demo listings 1–24 of 1,000.</p><label class="sxcat-per-page">Items per page<select id="sxcat-per-page"><option>24</option><option>48</option><option>60</option></select></label></div>
+      <div id="sxcat-products" class="sxcat-products-grid" aria-live="polite"></div>
+      <div id="sxcat-empty" class="sxcat-empty" hidden><strong>No matching demo listings.</strong><p>Try a broader search, a different subcategory, or clear the price limits.</p></div>
+      <div class="sxcat-pagination"><button id="sxcat-prev" type="button" class="sxcat-btn">← Previous</button><span id="sxcat-page-label">Page 1 of 42</span><button id="sxcat-next" type="button" class="sxcat-btn sxcat-btn-primary">Next →</button></div>
+    </section>
+  </main>
+  <footer class="sxcat-footer"><a href="index.html" class="sxcat-logo">Shop<span>XAI</span></a><p>See It. Try It. Shop Smarter.</p><small>Demo catalogue only. Verify products and inventory before accepting orders.</small></footer>
+
+  <script src="shopxai-catalog.js"></script>
+</body>
+</html>
