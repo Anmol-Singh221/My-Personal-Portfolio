@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopXAI — Home</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shopxai-features.css">
+<link rel="stylesheet" href="shopxai-catalog.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">ShopXAI</div>
+    <ul class="nav-menu">
+      <li><a class="nav-link active" href="index.html">Home</a></li>
+      <li><a class="nav-link" href="shop.html">Shop</a></li>
+      <li><a class="nav-link" href="contact.html">Contact</a></li>
+      <li><a class="nav-cart" href="shop.html">🛒<span class="cart-badge" id="cart-count">0</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- SHOPX AI ASSISTANT - MAIN HOMEPAGE ATTRACTION -->
+<section class="ai-hero-section">
+
+  <div class="ai-hero-content">
+
+    <div class="ai-hero-intro">
+      <span class="ai-hero-label">
+        ✦ THE FUTURE OF SHOPPING
+      </span>
+
+      <h1>
+        Meet Your Personal
+        <span>AI Shopping Assistant</span>
+      </h1>
+
+      <p>
+        Forget endless scrolling. Tell ShopXAI what you need,
+        describe your style, share your budget, and discover
+        products picked around your preferences.
+      </p>
+
+      <div class="ai-hero-benefits">
+        <span>✦ Natural conversations</span>
+        <span>✦ Personalized product picks</span>
+        <span>✦ Recommendations within your budget</span>
+      </div>
+
+      <a href="#shopx-ai-chat" class="ai-hero-link">
+        Start Shopping Smarter ↓
+      </a>
+    </div>
+
+    <div class="ai-hero-chat-wrap" id="shopx-ai-chat">
+
+      <div class="ai-hero-chat-heading">
+        <div class="ai-status-dot"></div>
+
+        <div>
+          <h2>ShopXAI Assistant</h2>
+          <p>Your personal shopping companion</p>
+        </div>
+
+        <span class="ai-online-label">READY TO HELP</span>
+      </div>
+
+      <!-- Existing assistant will render here -->
+      <div id="shopAssistantMount"></div>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- END SHOPX AI ASSISTANT HERO -->
+
+<!-- =============== SHOPX VIRTUAL TRY-ON =============== -->
+<section class="virtual-tryon-section" id="virtual-tryon">
+
+  <div class="tryon-heading">
+    <span>STYLE STUDIO · 02</span>
+    <h2>Try It On. <span>See Your Style.</span></h2>
+    <p>
+      Upload your photo or use your camera, explore the ShopXAI 
+      collection, and preview a garment on your image.
+    </p>
+  </div>
+
+  <div class="tryon-layout">
+
+    <!-- LEFT: PRODUCT SEARCH AND CONTROLS -->
+    <aside class="tryon-controls-panel">
+
+      <div class="tryon-panel-heading">
+        <span class="tryon-step">01 / DISCOVER</span>
+        <h3>Find Your Look</h3>
+        <p>Search our collection to select a garment.</p>
+      </div>
+
+      <form id="tryonSearchForm" class="tryon-search-form">
+        <input
+          type="search"
+          id="tryonSearchInput"
+          placeholder="Search shirts, dresses, jeans..."
+          aria-label="Search try-on products"
+          maxlength="100"
+        >
+        <button type="submit">Search</button>
+      </form>
+
+      <p class="tryon-small-label">POPULAR SEARCHES</p>
+
+      <div class="tryon-search-chips">
+        <button type="button" data-tryon-query="t-shirt">T-shirts</button>
+        <button type="button" data-tryon-query="dress">Dresses</button>
+        <button type="button" data-tryon-query="jeans">Jeans</button>
+        <button type="button" data-tryon-query="jacket">Jackets</button>
+      </div>
+
+      <div id="tryonSearchMessage"
+           class="tryon-search-message"
+           aria-live="polite">
+        Search to explore garments from ShopXAI.
+      </div>
+
+      <div id="tryonSearchResults"
+           class="tryon-search-results"
+           hidden></div>
+
+      <div class="tryon-selected-product" id="tryonSelectedProduct" hidden>
+        <img id="tryonSelectedImage" src="" alt="Selected product">
+
+        <div>
+          <span class="tryon-small-label">SELECTED GARMENT</span>
+          <h4 id="tryonSelectedName"></h4>
+          <p id="tryonSelectedPrice"></p>
+        </div>
+      </div>
+
+      <div class="tryon-divider"></div>
+
+      <div class="tryon-panel-heading">
+        <span class="tryon-step">02 / YOUR PHOTO</span>
+        <h3>Choose Your Preview</h3>
+      </div>
+
+      <label for="tryonUploadInput" class="tryon-upload-button">
+        <span>↑</span>
+        Upload Your Photo
+      </label>
+
+      <input
+        type="file"
+        id="tryonUploadInput"
+        accept="image/*"
+        hidden
+      >
+
+      <p class="tryon-control-note">
+        Use a clear, full-length photo with good lighting for the
+        best positioning. Your photo stays in this browser.
+      </p>
+
+      <button type="button"
+              class="tryon-camera-button"
+              id="tryonStartCamera">
+        ◉ Start Live Camera
+      </button>
+
+      <div class="tryon-camera-actions">
+        <button type="button" id="tryonCapturePhoto" hidden>
+          Capture Photo
+        </button>
+        <button type="button" id="tryonStopCamera" hidden>
+          Stop Camera
+        </button>
+      </div>
+
+      <div class="tryon-divider"></div>
+
+      <div class="tryon-panel-heading">
+        <span class="tryon-step">03 / ADJUST</span>
+        <h3>Position Your Garment</h3>
+      </div>
+
+      <div class="tryon-adjust-controls" id="tryonAdjustControls" hidden>
+
+        <div class="tryon-range-field">
+          <label for="tryonSizeRange">
+            Overlay size <span id="tryonSizeValue">42%</span>
+          </label>
+          <input type="range"
+                 min="15"
+                 max="75"
+                 value="42"
+                 id="tryonSizeRange">
+        </div>
+
+        <div class="tryon-range-field">
+          <label for="tryonPositionRange">
+            Vertical position <span id="tryonPositionValue">22%</span>
+          </label>
+          <input type="range"
+                 min="0"
+                 max="85"
+                 value="22"
+                 id="tryonPositionRange">
+        </div>
+
+        <button type="button"
+                class="tryon-reset-button"
+                id="tryonResetOverlay">
+          Reset Position
+        </button>
+
+      </div>
+
+      <p class="tryon-status" id="tryonStatus" aria-live="polite">
+        Select a garment and upload a photo or start your camera.
+      </p>
+
+    </aside>
+
+    <!-- RIGHT: THE LIVE / PHOTO TRY-ON PREVIEW -->
+    <div class="tryon-preview-panel">
+
+      <div class="tryon-preview-heading">
+        <div>
+          <span class="tryon-step">YOUR VIRTUAL FITTING ROOM</span>
+          <h3>Try-On Preview</h3>
+        </div>
+        <span class="tryon-demo-badge">LIVE PREVIEW</span>
+      </div>
+
+      <div class="tryon-stage" id="tryonStage">
+
+        <video id="tryonVideo"
+               class="tryon-media"
+               autoplay
+               playsinline
+               muted
+               hidden></video>
+
+        <img id="tryonPhoto"
+             class="tryon-media"
+             alt="Your uploaded try-on photo"
+             hidden>
+
+        <!-- Visible, designed placeholder instead of an empty box -->
+        <div class="tryon-placeholder" id="tryonPlaceholder">
+
+          <div class="tryon-placeholder-glow"></div>
+
+          <svg viewBox="0 0 160 240"
+               class="tryon-person-icon"
+               aria-hidden="true">
+            <circle cx="80" cy="36" r="23" fill="#334e68"/>
+            <path d="M49 69 Q80 53 111 69 L124 145
+                     L105 151 L100 112 L106 225
+                     L84 225 L80 157 L76 225
+                     L54 225 L60 112 L55 151
+                     L36 145 Z"
+                  fill="#243c56"/>
+            <path d="M49 74 L27 130 L40 137 L61 94
+                     M111 74 L133 130 L120 137 L99 94"
+                  fill="none" stroke="#334e68"
+                  stroke-width="13" stroke-linecap="round"/>
+          </svg>
+
+          <h4>Your Virtual Fitting Room</h4>
+          <p>
+            Upload a photo or turn on your camera.
+            Your selected garment will appear here.
+          </p>
+
+          <div class="tryon-placeholder-tips">
+            <span>01 · Choose clothing</span>
+            <span>02 · Add your photo</span>
+            <span>03 · Adjust the preview</span>
+          </div>
+
+        </div>
+
+        <!-- Garment illustration is added by JavaScript -->
+        <div id="tryonGarmentOverlay"
+             class="tryon-garment-overlay"
+             hidden
+             title="Drag to reposition garment"
+             aria-label="Drag to reposition garment"></div>
+
+        <div class="tryon-preview-mode" id="tryonPreviewMode">
+          PREVIEW MODE
+        </div>
+
+      </div>
+
+      <div class="tryon-preview-footer">
+        <p>
+          <span class="tryon-live-indicator"></span>
+          Move the garment on the preview to adjust its placement.
+        </p>
+
+        <button type="button"
+                id="tryonClearPhoto"
+                class="tryon-clear-photo">
+          Clear Preview
+        </button>
+      </div>
+
+      <div class="tryon-preview-disclaimer">
+        <strong>Prototype preview:</strong> the garment is a movable
+        illustrative overlay, not a realistic AI-generated fitting.
+        Camera and photo previews are processed locally in your browser.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- ============= END SHOPX VIRTUAL TRY-ON ============= -->
+
+
+<!-- FEATURED PRODUCTS ON HOME PAGE -->
+<section class="featured-products-section">
+  <div class="featured-products-inner">
+
+    
+<h1>Meet <span class="brand-highlight">ShopXAI</span></h1>
+
+<h2 class="hero-tagline">See It. Try It. Shop Smarter.</h2>
+
+<p>
+  Discover products you'll love, get smart shopping
+  recommendations, and experience a better way to shop.
+</p>
+
+
+    <div class="product-grid" id="featuredGrid"></div>
+
+    <a href="shop.html" class="featured-shop-all">
+      Explore All Products →
+    </a>
+
+  </div>
+</section>
+
+<section class="features-section">
+  <div class="section-title">
+    <span>Why ShopXAI</span>
+    <h2>Built for a better shopping experience</h2>
+    <p>Everything you'd expect from a modern store, without the clutter.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🚚</div>
+      <h3>Fast Delivery</h3>
+      <p>Get your orders delivered quickly with real-time tracking.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>Secure Checkout</h3>
+      <p>Your payments and data are always protected.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">↩️</div>
+      <h3>Easy Returns</h3>
+      <p>Not satisfied? Return any item within 30 days, hassle-free.</p>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <h2>Get 10% off your first order</h2>
+  <p>Sign up for our newsletter and be the first to know about new drops and sales.</p>
+  <form class="newsletter-form" action="#" method="POST">
+    <input type="email" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer class="footer">
+  <p>&copy; 2026 ShopXAI. Built with HTML, CSS &amp; JavaScript.</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="products.js"></script>
+<script src="shop-assistant.js"></script>
+<script src="style-studio.js"></script>
+<script src="shopxai-features.js"></script>
+<script src="shopxai-catalog.js"></script>
+
+</body>
+</html>
